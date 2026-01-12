@@ -1,0 +1,393 @@
+/* =====================================================
+   DESIGN TOKENS
+===================================================== */
+:root{
+  --bg-main:#020617;
+  --bg-secondary:#0b1226;
+  --surface:#0f172a;
+  --glass:rgba(255,255,255,.09);
+  --accent:#7c7cff;
+  --accent-2:#4f46e5;
+  --text-main:#f8fafc;
+  --text-muted:#9ca3af;
+  --radius-xl:28px;
+  --radius-lg:22px;
+  --shadow:0 20px 50px rgba(0,0,0,.45);
+}
+
+/* LIGHT MODE */
+body.light{
+  --bg-main:#f8fafc;
+  --bg-secondary:#ffffff;
+  --surface:#ffffff;
+  --glass:rgba(0,0,0,.06);
+  --text-main:#020617;
+  --text-muted:#475569;
+}
+
+/* =====================================================
+   RESET & BASE
+===================================================== */
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI";
+  color:var(--text-main);
+  line-height:1.65;
+
+  background:
+    radial-gradient(1000px 520px at 15% -10%, rgba(124,124,255,.22), transparent 60%),
+    radial-gradient(900px 500px at 85% 10%, rgba(79,70,229,.18), transparent 60%),
+    linear-gradient(180deg,var(--bg-secondary),var(--bg-main));
+
+  transition:background .35s ease,color .35s ease;
+}
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:10;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:20px 68px;
+  background:rgba(15,23,42,.72);
+  backdrop-filter:blur(18px);
+
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+body.light .navbar{
+  background:rgba(255,255,255,.72);
+  border-bottom:1px solid rgba(0,0,0,.08);
+}
+
+.logo{
+  font-size:22px;
+  font-weight:900;
+}
+
+.nav-links{
+  display:flex;
+  gap:28px;
+  align-items:center;
+}
+
+.nav-links a{
+  color:var(--text-muted);
+  text-decoration:none;
+  font-weight:500;
+  transition:color .25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+  color:var(--text-main);
+}
+
+.theme-toggle{
+  background:transparent;
+  border:1px solid rgba(255,255,255,.3);
+  color:var(--text-main);
+  border-radius:10px;
+  padding:6px 12px;
+  cursor:pointer;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+.hero{
+  padding:170px 24px 150px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:60px;
+  font-weight:900;
+  line-height:1.08;
+  letter-spacing:-0.6px;
+
+  color:#ffffff;
+  background:linear-gradient(180deg,#ffffff 0%, #c7d2fe 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+body.light .hero h1{
+  color:#020617;
+  background:linear-gradient(180deg,#020617 0%, #334155 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  max-width:760px;
+  margin:28px auto;
+  color:var(--text-muted);
+}
+
+.hero-actions{
+  margin-top:58px;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+.btn-primary,
+.btn-secondary{
+  padding:16px 44px;
+  border-radius:999px;
+  margin:12px;
+  font-weight:600;
+  cursor:pointer;
+
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  border:none;
+  color:#fff;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 18px 40px rgba(124,124,255,.45);
+}
+
+.btn-secondary{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.25);
+  color:var(--text-main);
+}
+
+body.light .btn-secondary{
+  background:rgba(0,0,0,.04);
+  border:1px solid rgba(0,0,0,.15);
+}
+
+/* =====================================================
+   FEATURES
+===================================================== */
+.features{
+  max-width:1250px;
+  margin:auto;
+  padding:130px 68px;
+
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:46px;
+}
+
+.feature{
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));
+  padding:46px;
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  transition:transform .3s ease;
+}
+
+.feature:hover{
+  transform:translateY(-4px);
+}
+
+/* =====================================================
+   CARD
+===================================================== */
+.card{
+  max-width:760px;
+  margin:120px auto;
+  padding:58px;
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+
+.muted{
+  color:var(--text-muted);
+}
+
+/* =====================================================
+   CAMERA & PREVIEW
+===================================================== */
+video{
+  width:100%;
+  max-width:380px;
+  border-radius:var(--radius-lg);
+  margin:24px auto;
+  display:block;
+  background:#000;
+}
+
+.actions{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+}
+
+.preview-strip{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  margin:22px 0;
+  padding-bottom:6px;
+}
+
+.preview-item{
+  position:relative;
+}
+
+.preview-item img{
+  width:96px;
+  height:96px;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.preview-item button{
+  position:absolute;
+  top:6px;
+  right:6px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  opacity:0;
+  transition:opacity .2s ease;
+}
+
+.preview-item:hover button{
+  opacity:1;
+}
+
+/* =====================================================
+   CONFIDENCE HEATMAP
+===================================================== */
+.confidence-mini{
+  height:6px;
+  margin-top:6px;
+  background:rgba(255,255,255,.15);
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.conf-fill{height:100%}
+.conf-high{background:#22c55e}
+.conf-mid{background:#eab308}
+.conf-low{background:#ef4444}
+
+/* =====================================================
+   GRID (BREEDS)
+===================================================== */
+.grid{
+  max-width:1250px;
+  margin:auto;
+  padding:130px 68px;
+
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:36px;
+}
+
+.tile{
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));
+  padding:40px;
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  transition:transform .3s ease;
+}
+
+.tile:hover{
+  transform:translateY(-4px);
+}
+
+/* =====================================================
+   CONTACT (POLISHED & ALIGNED)
+===================================================== */
+.contact{
+  padding:140px 24px 120px;
+}
+
+.contact-container{
+  max-width:980px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.contact h2{
+  font-size:36px;
+  font-weight:800;
+  letter-spacing:-0.4px;
+}
+
+.contact-subtext{
+  max-width:640px;
+  margin:22px auto 60px;
+  color:var(--text-muted);
+  font-size:17px;
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:28px;
+}
+
+.contact-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));
+  padding:34px;
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+
+.contact-card span{
+  display:block;
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--text-muted);
+  margin-bottom:8px;
+}
+
+.contact-card p{
+  font-size:16px;
+  font-weight:600;
+  word-break:break-word;
+}
+
+.contact-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+}
+
+body.light .contact-card{
+  background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.02));
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+.footer{
+  min-height:92px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--text-muted);
+  border-top:1px solid rgba(255,255,255,.08);
+}

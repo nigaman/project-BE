@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cattle Detection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">PashuMitra</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="detect.html" class="active">Detect</a>
+    <a href="cattle.html">Breeds</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="card">
+  <h2>Detect Indian Cattle Breed</h2>
+  <p class="muted">Upload or capture up to 5 images for accurate AI prediction</p>
+
+  <input type="file" id="imageInput" accept="image/*" multiple>
+
+  <video id="video" autoplay playsinline></video>
+
+  <div class="actions">
+    <button class="btn-secondary" onclick="startCamera()">Start Camera</button>
+    <button class="btn-secondary" onclick="captureImage()">Capture</button>
+  </div>
+
+  <div id="preview" class="preview-strip"></div>
+
+  <button class="btn-primary" onclick="detectBreed()">Detect Breed</button>
+
+  <div id="loading" class="loader" style="display:none;"></div>
+</section>
+
+<footer class="footer">AI Engineering Project • 2026</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
